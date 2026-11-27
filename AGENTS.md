@@ -85,6 +85,23 @@ it is more specific or stricter.
 - When you link to a file, use a repo-relative path for a file inside the
   current repository and an absolute path for any file outside it. Never use a
   `file://` URI; the user's editor cannot open it.
+
+## Personal Skill Ownership
+
+- Treat this repository's `skills/` directory as the sole source of truth for
+  the user's reusable skills. Create and update personal or cross-project
+  skills here, then install them through this repository's `install.sh`.
+- Add a skill to a project's `.agents/skills/` only when the user explicitly
+  requests a project-owned shared workflow, or when the skill inherently
+  depends on that project's code, tools, contracts, or team process. Do not
+  copy a personal skill into a project repository for convenience.
+- When ownership is unclear, ask before choosing a skill location.
+- After adding or changing a memory, skill, hook, or rule in this file, run
+  the `agent-config-review` skill in `changed` mode on the changed files, so
+  that no two sources ask for different behavior in the same situation.
+
+## Skill Selection
+
 - When the user asks to design a new feature with them, asks for a top-down
   design, or runs `/top-down-design`, use the `top-down-design` skill. It
   decides one level at a time and calls `cross-agent-design-doc` once at the
@@ -102,23 +119,6 @@ it is more specific or stricter.
   reviewer tooling is available.
 - Before drawing a diagram in a Markdown file, use the `markdown-diagrams`
   skill. A chat reply has no diagram block; use a table or arrow text.
-
-## Personal Skill Ownership
-
-- Treat this repository's `skills/` directory as the sole source of truth for
-  the user's reusable skills. Create and update personal or cross-project
-  skills here, then install them through this repository's `install.sh`.
-- Add a skill to a project's `.agents/skills/` only when the user explicitly
-  requests a project-owned shared workflow, or when the skill inherently
-  depends on that project's code, tools, contracts, or team process. Do not
-  copy a personal skill into a project repository for convenience.
-- When ownership is unclear, ask before choosing a skill location.
-- After adding or changing a memory, skill, hook, or rule in this file, run
-  the `agent-config-review` skill in `changed` mode on the changed files, so
-  that no two sources ask for different behavior in the same situation.
-
-## Review Skill Selection
-
 - Use `review-pr` or `review-diff` only when the user asks for code review,
   correctness review, a full review, or explicitly names one of those skills.
   When the user explicitly requests both review types, run both and keep their
