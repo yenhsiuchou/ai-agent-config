@@ -53,6 +53,12 @@ when a wrong choice would materially change the text.
 - **PR description:** `Problem` (2–3 sentences), `Change` (one bullet per
   behavior change), `Example` when behavior changes, `Tests`, then `Stack`.
   Follow project-specific PR rules when present.
+  - Coin no new terms. Add no `Terms` table and no contract labels such as
+    C1–C5. Say each idea with the ops, types, and code names the reviewer
+    already knows; when a cold reader guesses a term, rewrite the sentence in
+    those names instead of defining the term.
+  - Leave out internal helpers and test-by-test lists that the diff already
+    shows. Name a helper only when the reviewer needs it to read the change.
 - **Design doc:** Begin with the problem and a real code or IR example, then
   present the model. Define each term once in a short `Terms` table.
 - **Review reply:** State what changed in the code or doc, or why no change is
