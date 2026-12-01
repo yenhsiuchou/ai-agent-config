@@ -38,6 +38,7 @@ for it. Put a result the user should read in `step`, or in a file named by
 | `implementing` | from the first edit until the build and the tests pass | empty |
 | `reviewing` | while `cross-agent-review` runs and its findings are applied; `step` names the review step | empty |
 | `needs_you` | a question waits for the user | one line per question, each naming its finding or decision |
+| `blocked` | written by the design or manager session through `projects.py block`, not by you: the design now makes this item wait for other items | empty |
 | `submitting` | the review is applied and the tests pass again; you commit, push, and open a draft PR | empty; `report` is the review's archived `final.md` |
 
 1. Write `implementing` and `branch` before the first edit. The page finds
@@ -52,7 +53,15 @@ for it. Put a result the user should read in `step`, or in a file named by
    clear recommendation, and any finding that would change the design. Do
    not change the design in this session: name the design decision the
    finding contradicts, and let the user take it to the design session.
-   After the answer, clear `questions` and go back to `reviewing`.
+   After the answer, clear `questions` and go back to `reviewing`. When the
+   answer is that this item must wait for other items, the design or
+   manager session sets the file to `blocked`; stop there.
+1. Read the file before each write. When it says `blocked` and you did not
+   just resume, the design changed while you worked: do not overwrite it;
+   stop and tell the user which items it now waits for.
+1. When you resume and the file says `blocked`, read the brief and the
+   design decisions again: the design changed while you waited. Write
+   `implementing` before the next edit.
 1. When everything is applied and the tests pass, write `submitting` with
    `report`, then commit, push, and open a draft PR without asking the
    user. Follow the repository's commit and PR rules. Check each claim in

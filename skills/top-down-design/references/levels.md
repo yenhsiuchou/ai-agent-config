@@ -59,7 +59,9 @@ decide-equals-apply, single-owner, guarantee-at-source.
 | What state is the pipeline in after each PR? | the table column "之後 pipeline 的狀態" |
 | How is each PR verified? | `驗證` and the tests per PR |
 
-Run `projects.py sync` after adding the items.
+Run `projects.py sync` after adding the items. When a new item must land
+before an item that already has a status file, add that dependency with
+`projects.py block` (see the `project-manager` skill's `update`).
 
 ## Common Mistakes
 

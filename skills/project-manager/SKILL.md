@@ -27,7 +27,7 @@ session only to ask about progress or to change a project.
 ## Setup
 
 Read `~/.agent-config-local/project-manager.md`. It gives the project tool
-(a CLI with `check`, `status`, `dot`, `table`, and `sync`), the projects
+(a CLI with `check`, `status`, `dot`, `table`, `sync`, `link-pr`, and `block`), the projects
 root, and the repository workspace. When the file
 is missing, stop and ask the user for these.
 
@@ -153,6 +153,14 @@ language:
 After a PR opens, merges, or splits, or a branch appears, edit the project
 file: add the PR number, split the item, or set `state`. Then run `check`.
 
+When a decision makes an item that has a status file wait for other items,
+add the dependency with the tool's `block <project-id> <item-id> <ref>...`
+instead of editing `depends_on` by hand. It also sets the status file to
+`blocked` and clears its questions, so the question the decision answered
+leaves "Needs you". A design session that adds such a dependency runs it the
+same way. Run it while the item's PR session waits or is closed, not while it
+is working: nothing locks the status file.
+
 ### sync
 
 Run `sync` after every `update`. It rewrites only the generated pages; a
@@ -163,9 +171,11 @@ sub-project change also changes the parent's page, so sync both.
 A PR session keeps `briefs/<project-id>/<item-id>.status.json` current, as
 the brief's Finish section says: `implementing`, `reviewing` (an automatic
 `cross-agent-review` once the tests pass), `needs_you` with its questions,
-and `submitting` (it commits, pushes, and opens a draft PR without asking).
+`blocked` (written by `block`: paused until its blockers are done), and
+`submitting` (it commits, pushes, and opens a draft PR without asking).
 The Projects page shows the state on the item's card and lists `needs_you`
-questions under "Needs you". The
+questions, and `blocked` items whose blockers are all done, under
+"Needs you". The
 session runs `projects.py link-pr <project> <item> <number>` once its PR is
 open: it records the PR in the project file and removes the status file. `status` reports these states
 with the items in progress.
