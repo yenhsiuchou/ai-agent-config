@@ -47,7 +47,7 @@ items:
   - id: 1a
     label: PR 1a              # optional; default "PR <id>"
     title: "<what it does; \n breaks the line in the graph>"
-    prs: [123]                # PR numbers once they exist
+    prs: [123]                # its PR once it exists; one PR per item
     branch: <branch>          # optional; a branch without a PR is local WIP
     depends_on: [1b, "<other-project>:<item>"]
     after: ["<ref> | <reason>"]   # scheduling order only
@@ -56,6 +56,9 @@ items:
     note: <short note>
   - id: <item-id>
     project: <child project id>   # a sub-project item
+  - id: "2"
+    label: PR 2
+    parts: ["2.1", "2.2"]     # a group: a PR split into the items 2.1 and 2.2 of this file
 reviews: [<archive slug>]     # design review archives of the doc
 design_frozen: [frame, ownership]   # top-down steps already frozen
 courses:                      # direct-instruction courses of this design
@@ -150,8 +153,18 @@ language:
 
 ### update
 
-After a PR opens, merges, or splits, or a branch appears, edit the project
-file: add the PR number, split the item, or set `state`. Then run `check`.
+After a PR opens or merges, or a branch appears, edit the project file: add
+the PR number or set `state`. Then run `check`.
+
+When a PR is split into several PRs, each one becomes its own item. Run
+`split <project-id> <item-id> <part-id>=<PR>...`, the parts in merge order
+(for example `2.1=101 2.2=102 2.3=100`). The item becomes a group that keeps
+its id, label, brief, and session, and references to it wait for every part.
+The first part takes the item's `depends_on`; each later part depends on the
+one before it. Then set each part's `depends_on` to the parts and items it
+really needs, so a part that can merge to the default branch first does not
+wait. The page shows each part's own status and the PR it is stacked on, and
+warns when a stack and `depends_on` disagree.
 
 When a decision makes an item that has a status file wait for other items,
 add the dependency with the tool's `block <project-id> <item-id> <ref>...`
@@ -177,7 +190,9 @@ The Projects page shows the state on the item's card and lists `needs_you`
 questions, and `blocked` items whose blockers are all done, under
 "Needs you". The
 session runs `projects.py link-pr <project> <item> <number>` once its PR is
-open: it records the PR in the project file and removes the status file. `status` reports these states
+open: it records the PR in the project file and removes the status file. An
+item carries one PR: `link-pr` refuses a second open or merged PR and asks
+for `split` instead. `status` reports these states
 with the items in progress.
 
 ## Following PR Sessions

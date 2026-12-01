@@ -73,3 +73,6 @@ for it. Put a result the user should read in `step`, or in a file named by
    page then follows the PR on GitHub. The page also finds it by `branch`
    within a few minutes if this step is missed:
    `python3 ~/WorkSpace/Notes/tools/pr-triage/projects.py link-pr {{PROJECT_ID}} {{ITEM_ID}} <number>`.
+   When the work became several PRs, record them all at once instead, in
+   merge order; the item becomes a group with one item per PR:
+   `python3 ~/WorkSpace/Notes/tools/pr-triage/projects.py split {{PROJECT_ID}} {{ITEM_ID}} {{ITEM_ID}}.1=<number> {{ITEM_ID}}.2=<number> ...`.
