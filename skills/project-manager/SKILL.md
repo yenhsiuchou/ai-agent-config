@@ -137,6 +137,13 @@ language:
    - the worktree, the branch, and the build and test commands;
    - open questions the brief could not settle, so the PR session asks the
      user before it codes around them;
+   - when the item's planned change, from its design sections and test
+     list, looks larger than about 800 changed lines: the parts to open as
+     stacked PRs of about 800 lines or less, each part a self-contained step
+     of the item's scope, and that the session records them with `split`
+     as the Finish section says. When no cut keeps each part
+     self-contained, say so as an open question instead: changing the
+     item's scope is the design session's call;
    - last, the sections in `references/finish.md`, with `{{STATUS_PATH}}`
      replaced by `briefs/<project-id>/<item-id>.status.json` under the
      projects root (absolute path), `{{ITEM_LABEL}}` by
