@@ -83,8 +83,11 @@ it is more specific or stricter.
 
 ## Content And Code
 
-- Keep explanations to the smallest amount that conveys the point.
-- Start explanations with a simple intuition, then introduce technical detail.
+- Start an explanation with one or two sentences of the background the reader
+  lacks (the problem and the terms), then give the conclusion and its reason,
+  then only the detail the reader needs. Cut repeated points, options you will
+  not take, claims without evidence, and points that do not change the
+  conclusion.
 - Keep code comments about the code's behavior or design constraint. Put
   reasoning history and before/after discussion in commits or reviews.
 - When you link to a file, use a repo-relative path for a file inside the
