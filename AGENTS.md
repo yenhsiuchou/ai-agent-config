@@ -48,7 +48,12 @@ it is more specific or stricter.
   changes or is merged, rebase onto the new base
   (`git rebase --onto <new base> <old base>`; after the base PR is
   squash-merged, the new base is `main`).
-- Force-push only after such a stacked rebase, and use
+- When you split a prerequisite PR out of a pushed branch based on `main`,
+  turn that branch into a stack on the new PR: rebase it onto the new PR's
+  branch (`git rebase --onto <new PR branch> <old base>`), reword its commit
+  message to match the smaller diff, set the PR base to the new branch, and
+  add a `## Stack` section to both descriptions. This needs no approval.
+- Force-push only after one of these stacked rebases, and use
   `git push --force-with-lease --force-if-includes`, so git refuses the push
   when the remote holds commits your branch does not include.
 
