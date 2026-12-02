@@ -104,6 +104,17 @@ When anything shows that a decided decision of a higher level is wrong:
    `date`, and fix the document. Do not patch a lower level to work around a
    higher decision.
 
+## Telling Other Sessions
+
+- The manager learns of a decision from the project file and the document,
+  through `projects.py status`. It runs on demand and may not be running, so
+  do not send it messages, even a copy of a message to a PR session.
+- When a decision changes the work of an item whose PR session exists, send
+  that session the decision and what it changes. `ListAgents` lists it as
+  `[<item label>] <project title>`.
+- When that session is not reachable, tell the user which item and decision
+  it is. Do not wait for it.
+
 ## Teaching
 
 The user may say "教我 X" at any time, or pick "先教我 <concept>" on a card.
