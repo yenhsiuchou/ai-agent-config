@@ -185,6 +185,21 @@ agree only under an invariant some layer enforces; that is a claim. When one
 representation can serve both reads, report the mix as `Maintainability` and
 suggest reading from that one.
 
+**Second chances.** A retry, a re-check, a record or cache that is cleared or
+invalidated, or a fallback that runs after the first path declines, claims
+that some input gets a different result on the second try. Build that input:
+the state at the first try, the change the code says can alter the result, and
+a second try that succeeds where the first failed. A test that only shows the
+second try runs is not that input ("A concrete input, not a run" in the
+necessity table of `system-design-review`). When you find none, check whether
+the result can change at all: is the property the first try checked kept by
+every change the code makes between tries? With that argument, or with no
+input after a named search, report a `Design question` that asks whether the
+second chance can be removed. For example, a loop that merges items clears its
+record of rejected pairs after every merge, to try them again; but if every
+merge elsewhere keeps a rejected pair rejected, the second try never
+succeeds.
+
 ## 5. Structure
 
 Check the changed code for these shapes. Give each hit a location; a shape

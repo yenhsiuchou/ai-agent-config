@@ -169,8 +169,9 @@ two reviews must be independent.
 Each review has two parts:
 
 1. **Design review:** follow the `system-design-review` skill, then run the
-   five checklists in `references/design-review-checklist.md` and put their
-   tables in `## Coverage`.
+   five checklists in `references/design-review-checklist.md`. Put the
+   necessity table of `system-design-review`, one row per element the change
+   adds, and the five checklist tables in `## Coverage`.
 1. **Code review:** when the repository has
    `.agents/skills/review-diff/SKILL.md` (or `review-pr` for a PR target),
    follow that engine but do not post to GitHub. Otherwise, check correctness,
@@ -210,8 +211,11 @@ missing, when:
 - its `## Coverage` section is missing, or shows that it skipped the design
   review or the code-review engine without a reason such as a missing skill;
   or
-- its `## Coverage` section lacks any of the five design checklist tables or
-  the five code checklist results, or the Principle Gate tables; or
+- its `## Coverage` section lacks the necessity table, any of the five design
+  checklist tables or the five code checklist results, or the Principle Gate
+  tables; or
+- its necessity table has no row for an element the change adds, such as a
+  new field, check, retry, or cache invalidation; or
 - it reports no design finding and has no `## Design candidates not reported`
   list.
 

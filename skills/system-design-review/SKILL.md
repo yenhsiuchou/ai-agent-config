@@ -87,6 +87,9 @@ concept, field, or flag — fill one row:
   to the call, including later PRs of the same stack. The lines around the
   call are not enough: a rebuild or a normalization earlier in the caller can
   already guarantee what the new element checks.
+- **A concrete input, not a run.** "What breaks" names an input whose result
+  changes without the element. A test that only shows the element runs, such
+  as a count of retries, calls, or reports, does not name one.
 - **Empty "what breaks".** When the column holds no concrete input, the element
   re-checks a guarantee an upstream owner already holds, or serves an input no
   caller produces. Report a **Design question** with the caller trace, and offer

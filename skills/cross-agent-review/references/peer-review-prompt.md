@@ -66,7 +66,9 @@ these sections in order:
 1. `## Code findings`
 1. `## Coverage`: the skills and engine you followed, each specialist or check
    you ran (or skipped, with the reason), the files you read in full, and every
-   command you ran with its result. Then the five design checklist tables, and
+   command you ran with its result. Then the necessity table of
+   `system-design-review`, with one row per element the change adds, the five
+   design checklist tables, and
    the five code checklist results: parameter contracts with doc comments and
    diagnostics, branches and tests, assertion quality, reachability, and
    structure. Then the Principle Gate table for the change and for the Next

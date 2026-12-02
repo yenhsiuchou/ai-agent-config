@@ -4,8 +4,8 @@ Run these five checklists in every design review, after the ownership timeline
 and the necessity table of `system-design-review`. Each one searches for a
 shape of design problem that a read of the diff alone does not show: you find
 it by running the pipeline, searching the code, or measuring. Put each table
-in `## Coverage`, even when it has no gap. A row with a gap becomes a finding,
-or a reason why not.
+in `## Coverage`, even when it has no gap, and put the necessity table there
+too. A row with a gap becomes a finding, or a reason why not.
 
 A reviewer who cannot build a probe, such as a read-only peer, runs the built
 tools on existing test files or on IR passed on stdin, which writes no file.
