@@ -179,7 +179,9 @@ instead of editing `depends_on` by hand. It also sets the status file to
 `blocked` and clears its questions, so the question the decision answered
 leaves "Needs you". A design session that adds such a dependency runs it the
 same way. Run it while the item's PR session waits or is closed, not while it
-is working: nothing locks the status file.
+is working: nothing locks the status file. A PR session runs `block` on its
+own item when the user tells it to wait for other items, as its brief's
+Finish section says.
 
 ### sync
 
