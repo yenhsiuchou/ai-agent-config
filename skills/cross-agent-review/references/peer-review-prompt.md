@@ -11,7 +11,10 @@ files, not only the diff.
 `{{SKILL_DIR}}/references/follow-up-review.md`: it sets the scope of each part
 below and adds a fix verification.
 
-1. Design review: follow the `system-design-review` skill, then run the five
+1. Design review: load the `system-design-review` skill before you start (in
+   Claude Code, invoke it with the Skill tool; otherwise read
+   `{{SKILL_DIR}}/../system-design-review/SKILL.md` in full) and follow it.
+   Do not work from memory of the skill. Then run the five
    checklists in `{{SKILL_DIR}}/references/design-review-checklist.md`.
 1. Code review: if `.agents/skills/review-diff/SKILL.md` exists in the
    repository (or `review-pr` for a PR target), follow that engine without

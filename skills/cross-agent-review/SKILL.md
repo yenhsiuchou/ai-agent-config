@@ -168,7 +168,10 @@ two reviews must be independent.
 
 Each review has two parts:
 
-1. **Design review:** follow the `system-design-review` skill, then run the
+1. **Design review:** load the `system-design-review` skill before you start
+   (in Claude Code, invoke it with the Skill tool; otherwise read
+   `../system-design-review/SKILL.md` in full) and follow it. Do not work
+   from memory of the skill. Then run the
    five checklists in `references/design-review-checklist.md`. Put the
    necessity table of `system-design-review`, one row per element the change
    adds, and the five checklist tables in `## Coverage`.

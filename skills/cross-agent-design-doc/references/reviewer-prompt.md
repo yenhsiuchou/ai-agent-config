@@ -10,7 +10,10 @@ evidence.
 
 **Task:** design-review the document.
 
-1. Follow the `system-design-review` skill, section **Target: A Design
+1. Load the `system-design-review` skill before you start (in Claude Code,
+   invoke it with the Skill tool; otherwise read
+   `{{SKILL_DIR}}/../system-design-review/SKILL.md` in full). Do not work
+   from memory of the skill. Follow its section **Target: A Design
    Document**, with its ledger, ownership timeline, necessity table, and Fix
    Check. Check every factual claim against the current code in the
    repository, not against the document's own words.
