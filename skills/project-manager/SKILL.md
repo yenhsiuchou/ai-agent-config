@@ -72,8 +72,10 @@ decisions:
     level: ownership          # ownership | contract | mechanism, from the top down
     serves: [I1]              # invariants it keeps; required on a root decision
     question: <one sentence>
+    short_question: <at most 60 characters; the board card shows it>
     status: open              # open | proposed | reopened | decided | superseded
     choice: <the answer, once there is one>
+    short_choice: <at most 60 characters; a decided or superseded card shows it>
     date: 2026-01-31          # when it was last decided or revalidated
     depends_on: [D0]          # decisions this one builds on
     learn: [<chapter path>]   # course chapters taught for this decision

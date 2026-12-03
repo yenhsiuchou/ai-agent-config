@@ -40,7 +40,7 @@ resume. The project file holds:
 | Key | Holds |
 | --- | --- |
 | `invariants` | the global rules of L0 |
-| `decisions` | every decision, with `level`, `status`, `choice`, `date`, `depends_on`, `serves`, `learn` |
+| `decisions` | every decision, with `level`, `status`, `choice`, `date`, `depends_on`, `serves`, `learn`, and the board's card text `short_question` and `short_choice` (English, at most 60 characters each) |
 | `design_frozen` | the steps already frozen: `frame`, `ownership`, `contract`, `mechanism`, `split`, `review` |
 | `courses` | the direct-instruction courses of this design: `slug` and `dir` |
 | `items` | the PRs of L4 |
@@ -65,13 +65,13 @@ document, and when it may be left. Every level runs this loop:
    review of that file before its card is shown. Cite the experiment id
    `E<n>` in the document.
 1. **Write an option card per decision**, by `references/decision-card.md`.
-   Add the decision to the project file with `status: proposed`, its `level`,
-   `depends_on`, and `serves`. Work Hub now shows it on the board and under
+   Add the decision to the project file with `status: proposed`, its
+   `question`, `short_question`, `level`, `depends_on`, and `serves`. Work Hub now shows it on the board and under
    "Needs you".
 1. **Ask the user.** Use AskUserQuestion, at most four decisions per call,
    ordered parent first. Each question offers the options of its card and the
    option "先教我 <concept>" (see Teaching). Record the choice: `status:
-   decided`, `choice`, `date`. Write the decided design into the document's
+   decided`, `choice`, `short_choice`, `date`. Write the decided design into the document's
    section of this level.
 1. **Review this level** (table below). Apply findings to this level only. A
    finding against a frozen level is a reopen request: follow Reopen.
@@ -104,9 +104,11 @@ When anything shows that a decided decision of a higher level is wrong:
 1. Set that decision to `status: reopened` and remove its level, and every
    step after it (including `split` and `review`), from `design_frozen`. `check` now lists each decided
    descendant as "decided while ancestor ... is not; revalidate it".
-1. Decide it again with an option card.
+1. Decide it again with an option card, and update its `choice`,
+   `short_choice`, and `date`.
 1. Walk down the tree: confirm or redecide each descendant, update its
-   `date`, and fix the document. Do not patch a lower level to work around a
+   `date` (and its `choice` and `short_choice` when redecided), and fix the
+   document. Do not patch a lower level to work around a
    higher decision.
 
 ## Telling Other Sessions

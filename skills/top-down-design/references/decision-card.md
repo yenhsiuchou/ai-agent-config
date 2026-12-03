@@ -44,10 +44,23 @@ each.
     level: ownership
     serves: [I1]                 # required on a root decision
     question: Who retypes a template chain to packet storage
+    short_question: Who retypes template chains   # English, at most 60 characters
     status: proposed             # decided after the user chooses
     choice: <the chosen option in one sentence, once decided>
+    short_choice: <the choice in at most 60 English characters, once decided>
     date: 2026-11-25             # the day it was decided or revalidated
     depends_on: [D1]
     learn: [../docs/X/course/x_material_ch02_alias.md]   # chapters taught for it
     note: <why an earlier choice changed, if it did>
 ```
+
+Work Hub shows `short_question` or `short_choice` alone on the decision card,
+without the full question. Write each as a statement a reader understands on
+its own: name the subject (the pass, function, or component), do not open
+with Yes or No, and use no pronoun such as "it" or "this". Write "The
+parser keeps comments", not "Yes; it keeps them". Use no label that only the
+design doc defines, such as a problem, check, level, or decision id (P3, C2,
+L3, D4); write what it stands for: "Who handles inputs the format cannot
+represent", not "Who handles the P3 inputs". Code names, PR numbers, and
+issue numbers may stay. `projects.py check` warns on Yes, No, pronouns, and
+doc labels.
