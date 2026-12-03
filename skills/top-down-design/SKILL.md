@@ -11,7 +11,7 @@ decision, is reviewed once, and is frozen. A lower level never changes a
 frozen level; when it must, the higher level is reopened.
 
 ```
-L0 Frame -> L1 Ownership -> L2 Contract -> L3 Mechanism -> L4 PR split -> Final review
+L0 Frame -> L1 Ownership -> L2 Contract -> L3 Mechanism -> L4 PR split -> L5 Final review
  user        1 reviewer      Claude+Codex   1 reviewer      check          cross-agent-design-doc
  confirms    + gate          + gate                                        (whole document, once)
 ```
@@ -41,7 +41,7 @@ resume. The project file holds:
 | --- | --- |
 | `invariants` | the global rules of L0 |
 | `decisions` | every decision, with `level`, `status`, `choice`, `date`, `depends_on`, `serves`, `learn` |
-| `design_frozen` | the steps already frozen: `frame`, `ownership`, `contract`, `mechanism`, `split` |
+| `design_frozen` | the steps already frozen: `frame`, `ownership`, `contract`, `mechanism`, `split`, `review` |
 | `courses` | the direct-instruction courses of this design: `slug` and `dir` |
 | `items` | the PRs of L4 |
 
@@ -102,7 +102,7 @@ When anything shows that a decided decision of a higher level is wrong:
 
 1. Stop the current level. Tell the user the decision and the evidence.
 1. Set that decision to `status: reopened` and remove its level, and every
-   level after it, from `design_frozen`. `check` now lists each decided
+   step after it (including `split` and `review`), from `design_frozen`. `check` now lists each decided
    descendant as "decided while ancestor ... is not; revalidate it".
 1. Decide it again with an option card.
 1. Walk down the tree: confirm or redecide each descendant, update its
@@ -141,8 +141,9 @@ taught.
 
 After L4 is frozen, run `cross-agent-design-doc` on the whole document,
 entering with an existing document from top-down-design. Each finding
-against a decision is a reopen request; handle it with Reopen. Then report to
-the user:
+against a decision is a reopen request; handle it with Reopen. When the
+review has no open finding left, add `review` to `design_frozen`. Then report
+to the user:
 
 - the one-line conclusion and the document path;
 - the decision tree by level, and what the final review changed;

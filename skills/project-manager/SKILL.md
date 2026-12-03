@@ -86,7 +86,7 @@ and the decisions of a design it runs.
 a parent, a decision on a higher level than a parent, a decided decision under
 a reopened or open ancestor, a root decision that serves no invariant, a
 decision below the first step not yet frozen, an unsettled decision in a
-frozen step.
+frozen step, a frozen step after the first step not yet frozen.
 
 The design session owns `decisions` and `reviews`; the manager reads them to
 report what waits for the user.
