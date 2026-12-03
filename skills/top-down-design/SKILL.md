@@ -31,6 +31,8 @@ project file in English.
   `~/WorkSpace/Notes/docs/<Name>.zh.md`, write it from
   `references/doc-skeleton.md` once the user agrees, and set `doc` to its path
   relative to the project file.
+- **Experiments:** `<doc dir>/<doc name without .zh.md>/experiments/`, one
+  directory per experiment, by `references/design-experiments.md`.
 
 All state lives in the document and the project file, so any session can
 resume. The project file holds:
@@ -56,9 +58,12 @@ document, and when it may be left. Every level runs this loop:
 1. **List the questions of this level only.** A question that belongs to a
    lower level goes to the document's `之後的層` section, not to the project
    file. Show the list to the user before you work on it.
-1. **Gather facts.** Read the code; build probes when a fact is unknown. A
-   probe is evidence for the decision that asked for it; record its command
-   and result in the document.
+1. **Gather facts.** Read the code yourself. When a fact needs a command to
+   run, run it as an experiment by `references/design-experiments.md`: a
+   fresh subagent runs it and reports evidence, and you write the
+   conclusion. A result that is evidence for a decision passes the evidence
+   review of that file before its card is shown. Cite the experiment id
+   `E<n>` in the document.
 1. **Write an option card per decision**, by `references/decision-card.md`.
    Add the decision to the project file with `status: proposed`, its `level`,
    `depends_on`, and `serves`. Work Hub now shows it on the board and under

@@ -10,7 +10,7 @@ asking the user:
 
 | 選項 | 做法 | 證據 | 代價 |
 | --- | --- | --- | --- |
-| A（建議） | … | file:line、probe 的指令和結果 | … |
+| A（建議） | … | file:line、E2（實驗編號） | … |
 | B | … | … | … |
 
 建議 A：<one or two sentences: which invariant it keeps and B does not>
@@ -18,7 +18,9 @@ asking the user:
 
 - Give two or three options. Each one must be buildable; drop an option that
   breaks an invariant, and say why in one line.
-- Put evidence in every row; mark a claim without evidence `未查證`.
+- Put evidence in every row; mark a claim without evidence `未查證`. Cite an
+  experiment only after its evidence review in
+  `design-experiments.md` passed.
 - Ids: `D<n>` for decisions; contracts of L2 may use their contract id
   (`C1`). Never reuse an id.
 

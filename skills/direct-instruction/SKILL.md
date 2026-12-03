@@ -272,6 +272,8 @@ taught before a decision. Then:
 - Start each chapter's `What This Chapter Does` with the decision it serves,
   for example "為了決定 D3：誰 retype template chain".
 - Use the IR and code of the design under discussion in the worked cases.
+  Produce that IR by experiments, as
+  `../top-down-design/references/design-experiments.md` says for teaching.
 - Teach one chapter at a time. When a chapter is verified, or the learner
   says to continue, report the chapter's path to the caller and return; the
   caller links it to the decision and asks the decision again.

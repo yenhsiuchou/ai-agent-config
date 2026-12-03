@@ -26,7 +26,7 @@ user later wants an English version for a repository, write it with the
 
 | Role | Who | Does |
 | ---- | --- | ---- |
-| Author | The agent that runs this skill | Writes the document, runs the reviewers, keeps the ledger, edits the document. It writes no review and casts no vote. |
+| Author | The agent that runs this skill | Writes the document, runs the reviewers, keeps the ledger, edits the document. It writes no review and casts no vote. It runs every experiment, including each probe below, through a subagent by `../top-down-design/references/design-experiments.md`. |
 | Reviewer CL | Claude, started fresh | Reviews without editing the document or the repository; writes probe files only under `<run-dir>/probes/reviewer-CL/`. IDs `CL-1`, `CL-2`, … |
 | Reviewer CX | Codex, started fresh | Reviews in a read-only sandbox; runs probes on existing files or on stdin. IDs `CX-1`, `CX-2`, … |
 
@@ -74,7 +74,7 @@ stops to ask the user something.
   final-claude.md        # final read
   final-codex.md
   prompt-*.md            # rendered prompts
-  probes/                # probes the author built
+  probes/E<n>/           # experiments of the author, by design-experiments.md
   probes/reviewer-CL/    # probes reviewer CL built
   ledger.md
   report.md
@@ -144,8 +144,9 @@ reopen the decision with the user.
 
 ## Step 1: Write the Document
 
-1. Read the code, tests, and design documents the problem touches. Run the
-   pipeline on a real input to get the IR the document shows.
+1. Read the code, tests, and design documents the problem touches. Get the
+   IR the document shows from an experiment that runs the pipeline on a real
+   input.
 1. Derive the design from the constraints in `target.md` first, as if the
    existing code could all change. Then compare it with the current code and
    fill `現狀落差`: one row per gap, each with one decision (fix first in a
@@ -188,9 +189,11 @@ finding of both reviews:
   it changes, `edge`, or `n/a` for `Clarity`. An exchange answer may
   dispute it like any other field.
 - **Reach check.** For each finding about code behavior whose Reached is
-  `read` or `not built`, try to build its trigger as a probe under `probes/`
-  and record the result below the table: `built` with the command and
-  result, `rejected by <layer>`, or `cannot build` with why.
+  `read` or `not built`, try to build its trigger as an experiment under
+  `probes/` and record the result below the table: `built` with the
+  experiment id and its observation, `rejected by <layer>`, or `cannot build`
+  with why. When the row's Decision names a decision, run the evidence review
+  before you record `built`.
 - Below the table, keep the current text of every revised finding, copied
   from the answer file that revised it, with that file's name.
 - **Clarity rows skip the exchange.** Give every `Clarity` finding the status
@@ -243,9 +246,9 @@ is true. Compare each shortened claim with its `doc-r0.md` text before Step 6.
 | Decision `edge`, status `accepted` or `gate-revised` | Add a row to the edge-case test list in `驗證`: the input, the expected result, and the PR that tests it. Do not change the design text. This row comes before the status rows below. |
 | `author` (`Clarity`) | Apply the finding's Next step. |
 | `gate-revised` | Apply the gate's Next step, and mark it `gate 修改，未經 exchange` in `## Review 紀錄`. |
-| `accepted` | Apply the accepted text. For a `Design question` whose Next step is a check, run the check when you can and write its result into the document; otherwise move it to the open decisions. |
+| `accepted` | Apply the accepted text. For a `Design question` whose Next step is a check, run the check as an experiment when you can and write its result into the document; otherwise move it to the open decisions. |
 | `accepted` `Optional trade-off` | Apply the option the accepted text recommends. Without a recommendation, move it to the open decisions. |
-| `unverified` | Build the probe the row names. Apply the finding when the probe confirms it; otherwise move it to the open decisions with the probe result. |
+| `unverified` | Run the probe the row names as an experiment, with the evidence review when the row's Decision names a decision. Apply the finding when the result confirms it; otherwise move it to the open decisions with the result. |
 | `unresolved` | Move it to the open decisions: the question, each reviewer's strongest argument with its evidence, and the check that would decide it. |
 | `dropped`, `merged` | No edit. |
 | Late findings | Judge each one; record what you applied in the ledger. |
