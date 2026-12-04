@@ -47,8 +47,8 @@ diff against every rule that the changed files touch.
    cards, and chips; explanations go in a hover tooltip, not on the page. Reuse
    the `.tile` class and the `--s1..--s4` palette. Text shown on the page is
    English; a hover tooltip is Chinese, keeping technical terms, code, and
-   identifiers in English. The Retro tab follows this; the other tabs still
-   have English tooltips until they move.
+   identifiers in English. The Retro and Issues tabs follow this; the other
+   tabs still have English tooltips until they move.
 10. **The page builds DOM with the `el()` helper and `textContent`**, never
     `innerHTML`, so a value from the server or from GitHub (PR title, branch
     name, file name, session title) is never parsed as HTML. A new `innerHTML`,
