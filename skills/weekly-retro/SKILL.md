@@ -35,7 +35,8 @@ description (`gh pr view`), a session's transcript under `~/.claude/projects`,
 a skill under the skills repository. Do not count or analyze how often the
 user corrected the agent; that is not a measure here.
 
-Write every text value in simple English. Keep each value to one or two
+Write every text value in simple English, except the Chinese hover text
+under `zh` and `summary_zh` (below). Keep each value to one or two
 sentences.
 
 Text values carry no PR numbers, commit hashes, or session ids: the page shows
@@ -44,20 +45,31 @@ them to the user, and bare numbers do not read. Name the thing instead: "PR
 numbers, commits, and session ids that back an entry in its `refs` list (and
 the summary's in `summary_refs`); the page shows them on hover.
 
+The page shows English and puts Chinese on hover. Each entry of `time`,
+`previous_experiments`, `frictions`, and `candidates` carries `zh`: the text
+values the example below lists under `zh`, translated into Traditional Chinese
+under the same keys. `summary_zh` translates `summary` line by line. Keep technical terms,
+code, identifiers, and the names above (such as "PR 7a") in English; the same
+no-numbers rule applies.
+
 ```json
 {
   "summary": ["What the week mainly did, one bullet per thread", "The clearest pattern"],
+  "summary_zh": ["每一條 summary 的中文"],
   "summary_refs": ["#<PR number>", "<first 8 chars of a session id>"],
-  "time": [{"area": "comm library PRs", "detail": "implementation, reviews, reviewer replies", "share": "about 40%", "evidence": "8 PRs merged; main session 11.6h", "refs": ["#<PR number>"]}],
+  "time": [{"area": "comm library PRs", "detail": "implementation, reviews, reviewer replies", "share": "about 40%", "evidence": "8 PRs merged; main session 11.6h", "refs": ["#<PR number>"],
+            "zh": {"area": "comm library PRs", "detail": "實作、review、回覆 reviewer", "evidence": "merge 了 8 個 PR；主 session 11.6h"}}],
   "previous_experiments": [{
     "id": "<the exact id from facts.previous_experiments>",
     "change": "...", "landing": "...", "target": "...", "measure": "...",
     "evidence": "the measure's actual number or fact, e.g. cycle_days_median 3.0 → 2.1",
     "suggestion": "keep | adjust | drop",
     "reason": "why this suggestion",
-    "refs": []
+    "refs": [],
+    "zh": {"change": "...", "measure": "...", "evidence": "...", "reason": "..."}
   }],
-  "frictions": [{"id": "f1", "title": "...", "evidence": "one sentence naming the problem, with one key number", "cost": "one sentence: what it cost", "refs": ["#<PR number>", "<first 8 chars of a session id>"]}],
+  "frictions": [{"id": "f1", "title": "...", "evidence": "one sentence naming the problem, with one key number", "cost": "one sentence: what it cost", "refs": ["#<PR number>", "<first 8 chars of a session id>"],
+                 "zh": {"title": "...", "evidence": "...", "cost": "..."}}],
   "candidates": [{
     "id": "c1",
     "change": "what exactly to change",
@@ -65,7 +77,8 @@ the summary's in `summary_refs`); the page shows them on hover.
     "target": "the file or skill to change; empty for a habit",
     "measure": "how next week shows it worked, using facts.metrics keys where possible",
     "addresses": ["f1"],
-    "refs": []
+    "refs": [],
+    "zh": {"change": "...", "measure": "..."}
   }]
 }
 ```
