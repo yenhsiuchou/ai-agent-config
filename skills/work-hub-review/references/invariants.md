@@ -69,3 +69,18 @@ diff against every rule that the changed files touch.
     rebuild and reinstall** (`build_vsix.py`, then `code --install-extension`)
     before it is verified. A new setting in `package.json` has a default that
     works when the setting is empty.
+
+## Shown state
+
+14. **Every state the page shows is derived from its source on each
+    refresh**: the project files, `gh`, the session files, or the retro week
+    files. A change does not keep an earlier derivation, or a copy of a
+    source's state in another file, that the next refresh does not
+    recompute. A project that is parked, or that sits under a parked
+    project, never feeds Needs you or a project's active work. A list whose
+    source changes without a user action, such as the PR list, the sessions,
+    and the projects, reloads from that source on a timer and when the page
+    becomes visible again; a reload that calls `gh` runs as a background
+    job (rule 4), and the timer does not start a second one while one runs.
+    Breaks: the page shows a merged PR or a parked item as waiting for the
+    user, or keeps showing a PR list that changed on GitHub.
