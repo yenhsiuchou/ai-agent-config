@@ -112,8 +112,9 @@ it is more specific or stricter.
 
 - When the user asks to design a new feature with them, asks for a top-down
   design, or runs `/top-down-design`, use the `top-down-design` skill. It
-  decides one level at a time and calls `cross-agent-design-doc` once at the
-  end.
+  decides one level at a time, reviews the contract level with
+  `cross-agent-design-doc` Steps 2-5, and runs the full
+  `cross-agent-design-doc` once at the end.
 - When the user asks to write a design document (design doc, 設計文件,
   design 文件) in one pass, or to review an existing one, use the
   `cross-agent-design-doc` skill and run its full review.

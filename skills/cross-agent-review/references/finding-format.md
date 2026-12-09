@@ -66,7 +66,7 @@ no current caller reaches it.
 The Next step of every finding, design or code, must pass the **Fix Check** in
 the `system-design-review` skill: reuse the existing owner of each concept the
 fix decides, do not let a same-class input skip an existing check, and keep
-every principle in `../system-design-review/references/design-principles.md`.
+every principle in `../../system-design-review/references/design-principles.md`.
 Choose the fix that keeps the principles, not the smallest patch. When it
 cannot pass, give the check or the decision that settles the question instead
 of a fix. A fix

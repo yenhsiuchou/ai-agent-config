@@ -21,7 +21,7 @@ and only one more input must be handled or tested; its Next step is a row in
 the edge-case test list of `驗證`, with the PR that tests it. When several
 edge cases come from one design gap, report one finding that names the gap
 and the decision it changes, as `extend-by-contract` in
-`../system-design-review/references/design-principles.md` says. `Clarity`
+`../../system-design-review/references/design-principles.md` says. `Clarity`
 findings write `n/a`.
 
 - `<ID>`: `CL-<n>` for Claude, `CX-<n>` for Codex.
@@ -35,7 +35,7 @@ findings write `n/a`.
 | `Clarity` | The reader would misread the text, a term changes meaning, a diagram disagrees with the text, or a section breaks `doc-style.md` | `n/a` |
 
 **Reached** says how a claim about code behavior was shown, as defined in
-`../cross-agent-review/references/finding-format.md`: `built` means a probe
+`../../cross-agent-review/references/finding-format.md`: `built` means a probe
 ran through every validity layer; `read` means each layer on the path was read
 at a file:line. A suspected problem you could not build is a
 `Design question` with Reached `not built` and the probe that settles it in
@@ -44,7 +44,7 @@ its Next step.
 **Next step** passes the Fix Check of `system-design-review`: it reuses the
 existing owner of each concept it decides, lets no same-class input skip an
 existing check, and keeps every principle in
-`../system-design-review/references/design-principles.md`. Choose the design that keeps the principles, not the smallest edit. For `Clarity`, give the replacement text or the diagram
+`../../system-design-review/references/design-principles.md`. Choose the design that keeps the principles, not the smallest edit. For `Clarity`, give the replacement text or the diagram
 change.
 
 When a review has no findings, say so in one line and list only material

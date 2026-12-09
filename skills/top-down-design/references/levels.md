@@ -40,7 +40,7 @@ Do not discuss function signatures, data structures, or algorithms here.
 | Which existing API is reused, and which needs a new entry point? | the API decision |
 
 Use the design principles of
-`../system-design-review/references/design-principles.md`: atomic-transition,
+`../../system-design-review/references/design-principles.md`: atomic-transition,
 decide-equals-apply, single-owner, guarantee-at-source.
 
 ## L3 Mechanism (`mechanism`)
