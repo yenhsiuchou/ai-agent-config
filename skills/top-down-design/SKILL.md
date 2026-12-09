@@ -55,7 +55,10 @@ Design tab.
 `references/levels.md` lists what each level asks, what it writes into the
 document, and when it may be left. Every level runs this loop:
 
-1. **List the questions of this level only.** A question that belongs to a
+1. **List the questions of this level only.** Add each to the project file
+   as a decision with `status: open`, its `question`, `short_question`,
+   `level`, `depends_on`, and `serves`, so the board shows every question of
+   this level while its facts are gathered. A question that belongs to a
    lower level goes to the document's `之後的層` section, not to the project
    file. Show the list to the user before you work on it.
 1. **Gather facts.** Read the code yourself. When a fact needs a command to
@@ -65,9 +68,10 @@ document, and when it may be left. Every level runs this loop:
    review of that file before its card is shown. Cite the experiment id
    `E<n>` in the document.
 1. **Write an option card per decision**, by `references/decision-card.md`.
-   Add the decision to the project file with `status: proposed`, its
-   `question`, `short_question`, `level`, `depends_on`, and `serves`. Work Hub now shows it on the board and under
-   "Needs you".
+   Set the decision to `status: proposed`, and update its `question`,
+   `short_question`, `depends_on`, and `serves` when the facts changed them.
+   Work Hub now shows it under "Needs you". A question the facts made
+   unnecessary, or merged into another, is removed from the project file.
 1. **Ask the user.** Use AskUserQuestion, at most four decisions per call,
    ordered parent first. Each question offers the options of its card and the
    option "先教我 <concept>" (see Teaching). Record the choice: `status:

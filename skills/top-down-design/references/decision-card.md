@@ -45,7 +45,7 @@ each.
     serves: [I1]                 # required on a root decision
     question: Who retypes a template chain to packet storage
     short_question: Who retypes template chains   # English, at most 60 characters
-    status: proposed             # decided after the user chooses
+    status: proposed             # open while facts are gathered; decided after the user chooses
     choice: <the chosen option in one sentence, once decided>
     short_choice: <the choice in at most 60 English characters, once decided>
     date: 2026-11-25             # the day it was decided or revalidated
