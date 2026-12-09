@@ -79,6 +79,9 @@ document, and when it may be left. Every level runs this loop:
    section of this level.
 1. **Review this level** (table below). Apply findings to this level only. A
    finding against a frozen level is a reopen request: follow Reopen.
+1. **Consistency pass.** Run the `consistency-pass` skill on the document and
+   the project file, scoped to this level's section, with the level's latest
+   decisions as its baseline.
 1. **Freeze.** Run `check`; when it is clean and the user agrees, add the step
    to `design_frozen`.
 
