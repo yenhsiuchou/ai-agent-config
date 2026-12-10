@@ -132,10 +132,9 @@ it is more specific or stricter.
   reviewer tooling is available.
 - Before drawing a diagram in a Markdown file, use the `markdown-diagrams`
   skill. A chat reply has no diagram block; use a table or arrow text.
-- Use `review-pr` or `review-diff` only when the user asks for code review,
-  correctness review, a full review, or explicitly names one of those skills.
-  When the user explicitly requests both review types, run both and keep their
-  findings distinct until duplicate root causes are merged.
+- When the user explicitly requests both a code review and a design review,
+  run both and keep their findings distinct until duplicate root causes are
+  merged.
 - When the user asks for a review of a design document by both agents, use
   `cross-agent-design-doc`. A PR or a diff still uses `cross-agent-review`.
 - To analyze or address reviewer comments on the user's own PR, use
