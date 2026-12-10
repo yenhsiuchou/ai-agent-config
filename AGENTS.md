@@ -44,8 +44,12 @@ it is more specific or stricter.
   because both sides have new commits, stop and ask.
 - A pushed branch based on `main`: do not rebase. Merge `main` in if you need
   it, then plain push.
-- A pushed stacked branch (based on another PR's branch): when the base branch
-  changes or is merged, rebase onto the new base
+- A pushed stacked branch (based on another PR's branch): when a commit is
+  added to the open base PR, such as a review fix, merge the base branch into
+  this branch with a signed-off merge (`git merge --signoff <base>`), then
+  plain push; do not rebase. The upper PRs keep the commits their reviewers
+  already read and need no force-push.
+- A pushed stacked branch whose base PR is merged: rebase onto the new base
   (`git rebase --onto <new base> <old base>`; after the base PR is
   squash-merged, the new base is `main`).
 - When you split a prerequisite PR out of a pushed branch based on `main`,
