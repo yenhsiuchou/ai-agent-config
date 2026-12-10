@@ -52,7 +52,9 @@ merge_claude_hook_settings() {
         (.hooks[$event.key] // []) as $current
         | ($current | [.[].hooks[]?.command]) as $installed
         | $current + [$event.value[]
-            | select(([.hooks[].command] - $installed) | length > 0)]
+            | .hooks |= map(select(.command as $c
+                | ($installed | any(.[]; . == $c)) | not))
+            | select(.hooks | length > 0)]
       ))
   ' "$settings_path" > "$merged_path"
   mv "$merged_path" "$settings_path"
