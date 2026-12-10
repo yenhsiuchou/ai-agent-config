@@ -61,6 +61,18 @@ when the fix is local and cheap, such as an assert of a caller precondition, a
 stronger assertion, or a sentence in a doc comment; do not drop it only because
 no current caller reaches it.
 
+## Stacked PRs
+
+In a PR with later PRs stacked on it, read the later PRs to learn how they use
+this PR's code, not to find their problems. Split a concern in two:
+
+- A risk that only a later PR, or its rebase, can trigger, such as a new
+  caller that skips a check, is not a finding of this PR. Name it in one line
+  under Process as left for that PR's review.
+- A gap in this PR's own code, such as a precondition stated only in a
+  comment, is still a finding under the `hypothetical` rule above. The later
+  PR's risk does not raise its category.
+
 ## Fix Check
 
 The Next step of every finding, design or code, must pass the **Fix Check** in
