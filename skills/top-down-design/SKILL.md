@@ -67,13 +67,28 @@ document, and when it may be left. Every level runs this loop:
    conclusion. A result that is evidence for a decision passes the evidence
    review of that file before its card is shown. Cite the experiment id
    `E<n>` in the document.
+
+   Gather facts for every ready decision of this level at once: a decision
+   is ready when every decision in its `depends_on` is decided. Start each
+   decision's subagents and evidence reviews in parallel, within the build
+   rule of `references/design-experiments.md`. A decision whose options
+   depend on another decision's choice waits for that choice; record that
+   in `depends_on`. Two decisions that limit each other's options are
+   decided together: gather both, show both cards in one ask, and record
+   the link as a `note` on each, not as a `depends_on` edge.
+
+   Subagents do not talk to each other or read each other's conclusions;
+   that keeps each probe and evidence review independent. You read every
+   report. When one report holds a fact that another decision needs, such
+   as a shared input or a conflict, send that fact, not a conclusion, to
+   a new subagent for the other decision.
 1. **Write an option card per decision**, by `references/decision-card.md`.
    Set the decision to `status: proposed`, and update its `question`,
    `short_question`, `depends_on`, and `serves` when the facts changed them.
    Work Hub now shows it under "Needs you". A question the facts made
    unnecessary, or merged into another, is removed from the project file.
 1. **Ask the user.** Use AskUserQuestion, at most four decisions per call,
-   ordered parent first. Each question offers the options of its card and the
+   ordered parent first; decisions decided together go in the same call. Each question offers the options of its card and the
    option "先教我 <concept>" (see Teaching). Record the choice: `status:
    decided`, `choice`, `short_choice`, `date`. Write the decided design into the document's
    section of this level.
@@ -107,7 +122,9 @@ as a new option card.
 
 When anything shows that a decided decision of a higher level is wrong:
 
-1. Stop the current level. Tell the user the decision and the evidence.
+1. Stop the current level: start no new probe and no other reopen. Tell the
+   user the decision and the evidence. Subagents already running may
+   finish; recheck their reports when you walk down the tree.
 1. Set that decision to `status: reopened` and remove its level, and every
    step after it (including `split` and `review`), from `design_frozen`. `check` now lists each decided
    descendant as "decided while ancestor ... is not; revalidate it".
